@@ -46,4 +46,3 @@ npm run build
 
 MacSweep is an early public release. Please report reproducible issues with your macOS version, Mac architecture, scan type, and the relevant app log message. Do not include API keys, personal files, or private paths in reports.
 
-This app is separate from Open Higgsfield and has no dependency on that project.
