@@ -1,0 +1,44 @@
+{
+  "name": "macsweep",
+  "version": "0.1.0",
+  "description": "MacSweep is a safe macOS storage cleaner with deep scans, System Data inspection, and verified external-drive balancing.",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "icons": "node scripts/generate-icon.cjs",
+    "build": "npm run icons && electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.macsweep.storage",
+    "productName": "MacSweep",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "package.json",
+      "README.md"
+    ],
+    "icon": "build/macsweep.png",
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "MacSweep"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MacSweep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand"><img class="logo" src="logo.svg" alt="MacSweep" /><div><div class="eyebrow">MACSWEEP</div><h1>Mac Storage Cleaner</h1></div></div>
+      <div class="safety"><span class="dot"></span> Review first · Trash only</div>
+    </header>
+    <nav class="app-nav" aria-label="Storage cleaner sections"><button class="nav-tab active" data-view="overview">Overview</button><button class="nav-tab" data-view="cleanup">Clean Up</button><button class="nav-tab" data-view="system">System Data</button><button class="nav-tab" data-view="balance">Storage Balance</button></nav>
+    <section id="overview-panel" class="overview-panel">
+      <div class="overview-head"><div><span class="section-kicker">STORAGE COMMAND CENTER</span><h2>See the whole picture.</h2><p>Choose one focused job. MacSweep keeps cleanup, protected macOS storage, and external-drive transfers separate so every action is easy to understand.</p></div><div class="health-card"><span>Storage status</span><strong id="overview-status">Ready to scan</strong><small id="overview-status-detail">No changes have been made</small></div></div>
+      <div class="launch-grid">
+        <button class="launch-card" data-view="cleanup"><span class="launch-index">01</span><strong>Clean Up</strong><small>Find caches, downloads, developer builds, and other reviewable files.</small><span class="launch-link">Scan user storage →</span></button>
+        <button class="launch-card" data-view="system"><span class="launch-index">02</span><strong>System Data</strong><small>Inspect protected macOS storage and request access when needed.</small><span class="launch-link">Inspect system storage →</span></button>
+        <button id="balance" class="launch-card launch-card-accent" data-view="balance"><span class="launch-index">03</span><strong>Storage Balance</strong><small>Move large files to a mounted HDD with copy verification first.</small><span class="launch-link">Manage external storage →</span></button>
+      </div>
+    </section>
+    <section id="scan-panel" class="scan-panel" hidden><div><span class="section-kicker">CLEANUP WORKSPACE</span><h2>Review before you remove.</h2><p>Quick scan finds known cleanup locations. Deep scan searches your user folder and keeps protected data unselectable.</p></div><div class="scan-actions"><button id="scan" class="primary">Quick scan</button><button id="deep-scan" class="secondary">Deep scan</button></div></section>
+    <div id="status" class="status" hidden></div>
+    <div id="access-banner" class="access-banner" hidden><div><strong id="access-title">System Data access is limited.</strong><span id="access-message">Enable Full Disk Access for MacSweep, then check access again.</span></div><div class="access-actions"><button id="open-access" class="secondary">Open macOS Settings</button><button id="recheck-access" class="secondary">Check access</button></div></div>
+    <section id="summary" class="summary" hidden><div><span>Free storage</span><strong id="free">—</strong><small id="total">—</small></div><div><span>Selected</span><strong id="selectedSize">0 B</strong><small id="selectedCount">0 items</small></div><button id="trash" class="danger" disabled>Move selected to Trash</button></section>
+    <section id="balance-panel" class="balance-panel" hidden><div class="balance-head"><div><h3>Move files to an external HDD</h3><p>Choose a mounted volume, select large internal-storage items, then copy and verify them before the originals are removed.</p></div><button id="balance-refresh" class="secondary">Refresh drives</button></div><label class="drive-label">Destination drive<select id="drive-select"><option value="">Scanning mounted drives…</option></select></label><div id="balance-items" class="balance-items"></div><div class="balance-footer"><span id="balance-total">0 items selected</span><button id="balance-move" class="primary" disabled>Move verified files</button></div></section>
+    <section id="categories" class="categories"><div class="empty"><div class="empty-icon">⌕</div><h3>Ready to scan</h3><p>Click “Scan my Mac” to see large cleanup candidates.</p></div></section>
+    <footer>Items are moved to macOS Trash, not permanently erased. Empty Trash only after you are sure.</footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
